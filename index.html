@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 20th Birthday, sayangkuu!</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #dff2d5;
+  color: #405b43;
+  overflow-x: hidden;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+
+/* INTRO GARDEN */
+#intro {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(#b9e6e5 0%, #d8edc7 65%, #91c77d 65%);
+}
+
+.sun {
+  position: absolute;
+  top: 65px;
+  right: 12%;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: #ffe69a;
+  box-shadow: 0 0 35px #ffe69a;
+}
+
+.cloud {
+  position: absolute;
+  top: 100px;
+  left: 10%;
+  font-size: 45px;
+  opacity: .8;
+}
+
+.cloud.two {
+  top: 175px;
+  left: auto;
+  right: 10%;
+  font-size: 35px;
+}
+
+.pixel-title {
+  font-family: 'Press Start 2P', cursive;
+  font-size: clamp(17px, 5vw, 27px);
+  line-height: 1.8;
+  color: #466e4c;
+  text-shadow: 3px 3px #fff;
+  z-index: 2;
+}
+
+.subtitle {
+  margin-top: 14px;
+  font-size: 14px;
+  color: #527457;
+  z-index: 2;
+}
+
+.garden-scene {
+  font-size: clamp(35px, 9vw, 65px);
+  margin: 35px 0 25px;
+  line-height: 1.5;
+  z-index: 2;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% { transform: translateY(-9px); }
+}
+
+.start-btn {
+  background: #527e58;
+  color: white;
+  padding: 16px 30px;
+  border-radius: 8px;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 11px;
+  box-shadow: 0 5px #355b3a;
+  z-index: 2;
+  transition: .2s;
+}
+
+.start-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px #355b3a;
+}
+
+.hint {
+  margin-top: 22px;
+  font-size: 11px;
+  color: #547456;
+  z-index: 2;
+}
+
+/* LETTER */
+#letterScreen {
+  display: none;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #d9edcf, #f4e9d8);
+  justify-content: center;
+  align-items: center;
+  padding: 22px;
+}
+
+.letter {
+  width: 100%;
+  max-width: 430px;
+  background: #fffdf5;
+  padding: 30px 25px;
+  border: 2px solid #d5c9a9;
+  box-shadow: 8px 8px 0 #a8c49c;
+  position: relative;
+  animation: appear .7s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.letter-top {
+  text-align: center;
+  font-size: 27px;
+  margin-bottom: 15px;
+}
+
+.letter h2 {
+  font-family: 'Playfair Display', serif;
+  text-align: center;
+  font-size: 29px;
+  color: #567b55;
+  margin-bottom: 8px;
+}
+
+.letter .date {
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #a28d69;
+  margin-bottom: 25px;
+}
+
+.letter p {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #66604f;
+  margin-bottom: 14px;
+}
+
+.signature {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 19px;
+  color: #66865e;
+  text-align: right;
+  margin-top: 20px;
+}
+
+.open-garden {
+  display: block;
+  margin: 25px auto 0;
+  padding: 13px 20px;
+  background: #648b61;
+  color: white;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* FLOWER GARDEN */
+#flowerScreen {
+  display: none;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(#b8e3e5, #e2efd0 65%, #9acb80 65%);
+  text-align: center;
+  padding: 45px 15px 35px;
+}
+
+.flower-heading {
+  position: relative;
+  z-index: 3;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(29px, 7vw, 42px);
+  color: #476e4d;
+  margin-bottom: 12px;
+}
+
+.flower-message {
+  position: relative;
+  z-index: 3;
+  font-size: 13px;
+  color: #55745a;
+  line-height: 1.8;
+  padding: 0 12px;
+}
+
+.flower-field {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px 4px;
+  max-width: 550px;
+  margin: 50px auto 0;
+  position: relative;
+  z-index: 2;
+}
+
+.flower {
+  font-size: clamp(27px, 7vw, 43px);
+  animation: bloom 1.2s ease both;
+  filter: drop-shadow(1px 3px 2px #73966b);
+}
+
+@keyframes bloom {
+  0% {
+    transform: scale(0) rotate(-40deg);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.2) rotate(10deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+
+.bottom-note {
+  position: relative;
+  z-index: 3;
+  margin-top: 45px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 17px;
+  color: #476e4d;
+}
+
+.back-btn {
+  margin-top: 25px;
+  background: #527e58;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+/* MUSIC */
+#musicPlayer {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  left: -10px;
+  bottom: 0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIK -->
+<div id="musicPlayer"></div>
+
+<!-- HALAMAN AWAL -->
+<section id="intro">
+
+  <div class="sun"></div>
+  <div class="cloud">☁️</div>
+  <div class="cloud two">☁️</div>
+
+  <h1 class="pixel-title">
+    HAPPY<br>
+    20TH BIRTHDAY!
+  </h1>
+
+  <p class="subtitle">A little garden made just for you 🌷</p>
+
+  <div class="garden-scene">
+    🌳 🏡 🌳<br>
+    🌼 🌷 🐈 🌻<br>
+    🍀 🌸 🌿 🌼
+  </div>
+
+  <button class="start-btn" onclick="startGame()">
+    ▶ START
+  </button>
+
+  <p class="hint">Press start to begin your little adventure</p>
+
+</section>
+
+<!-- HALAMAN SURAT -->
+<section id="letterScreen">
+
+  <div class="letter">
+
+    <div class="letter-top">💌</div>
+
+    <h2>khusus buat pacarkuu</h2>
+
+    <div class="date">DECEMBER 2, 2026</div>
+
+    <p>
+      Happy 20th birthday, sayang! 🤍
+    </p>
+
+    <p>
+      hari ini kamu akhirnya sampai di kepala dua wkwk, udah gedee. Semoga setiap langkah yang kamu ambil selalu membawa kamu lebih dekat dengan hal-hal baik yang kamu impikan.
+    </p>
+
+    <p>
+      makasi yaa sayangg udah menjadi bagian dari banyak cerita indah. Aku harap kamu selalu punya alasan untuk selalu bahagia, punya keberanian untuk mencoba hal baru, dan ngga pernah berhenti percaya pada dirimu sendiri.
+    </p>
+
+    <p>
+      Semoga dunia selalu memperlakukanmu dengan baik. Jangan lupa bahagia, jangan terlalu keras pada diri sendiri, dan tetap jadi mas bagas yang aku kenal.
+    </p>
+
+    <p>
+      Oh, and one more thing...
+      <b>There's still something waiting for you. December 6. Remember the date. 🤫</b>
+    </p>
+
+    <p>
+      For now, just enjoy your day. You deserve all the happiness.
+    </p>
+
+    <div class="signature">
+      With love, always ♡
+    </div>
+
+    <button class="open-garden" onclick="openLetter()">
+      Open the garden 🌷
+    </button>
+
+  </div>
+
+</section>
+
+<!-- TAMAN BUNGA -->
+<section id="flowerScreen">
+
+  <h1 class="flower-heading">A Garden for You</h1>
+
+  <p class="flower-message">
+    If I could give you a garden,<br>
+    I'd fill it with all the happiness you deserve. 🌼
+  </p>
+
+  <div class="flower-field" id="flowerField"></div>
+
+  <p class="bottom-note">
+    May your days always bloom beautifully. ♡
+  </p>
+
+  <button class="back-btn" onclick="goBack()">
+    ↶ Back to the beginning
+  </button>
+
+</section>
+
+<script>
+
+/* MEMULAI WEBSITE */
+function startGame() {
+
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("letterScreen").style.display = "flex";
+
+  // Memulai musik setelah tombol diklik
+  document.getElementById("musicPlayer").innerHTML =
+    '<iframe width="1" height="1" src="https://www.youtube.com/embed/3eT464L1YRA?autoplay=1&loop=1&playlist=3eT464L1YRA" allow="autoplay; encrypted-media" frameborder="0"></iframe>';
+}
+
+/* MEMBUKA TAMAN BUNGA */
+function openLetter() {
+
+  document.getElementById("letterScreen").style.display = "none";
+  document.getElementById("flowerScreen").style.display = "block";
+
+  createFlowers();
+}
+
+/* MEMBUAT BANYAK BUNGA */
+function createFlowers() {
+
+  const field = document.getElementById("flowerField");
+
+  if (field.innerHTML !== "") return;
+
+  const flowers = [
+    "🌷", "🌼", "🌸", "🌻", "💐",
+    "🌺", "🌷", "🌼", "🌸", "🌻",
+    "🌹", "🌺", "🌷", "🌼", "🌸",
+    "🌻", "💮", "🌹", "🌺", "🌷",
+    "🌼", "🌸", "🌻", "🌹", "💐",
+    "🌺", "🌷", "🌼", "🌸", "🌻",
+    "🌹", "🌺", "🌷", "🌼", "🌸"
+  ];
+
+  flowers.forEach((flower, index) => {
+
+    const item = document.createElement("div");
+
+    item.className = "flower";
+    item.textContent = flower;
+    item.style.animationDelay = (index * 0.07) + "s";
+
+    field.appendChild(item);
+
+  });
+}
+
+/* KEMBALI KE AWAL */
+function goBack() {
+
+  document.getElementById("flowerScreen").style.display = "none";
+  document.getElementById("intro").style.display = "flex";
+
+}
+
+</script>
+
+</body>
+</html>
